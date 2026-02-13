@@ -6,6 +6,8 @@ import {
   Route,
   useNavigate,
 } from "react-router-dom";
+import Post from "./Post";
+import PosstId from "./PosstId";
 
 const LogOut = () => {
   const navigate = useNavigate();
@@ -52,12 +54,18 @@ function App() {
           <NavLink to="/todo">
             <p>Todo 頁面</p>
           </NavLink>
+          <NavLink to="/post/post123">
+            <p>Post 詳細頁面</p>
+          </NavLink>
         </div>
         {/* Routes, Route 練習區 */}
         <Routes>
           <Route path="/todo" element={<Todo />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/post" element={<Post />}>
+            <Route path=":postId" element={<PosstId />} />
+          </Route>
         </Routes>
         {/* 練習區 */}
       </HashRouter>
